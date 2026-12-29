@@ -52,8 +52,3 @@ onMounted(() => {
   }
 });
 </script>
-
-<style src="bootstrap/dist/css/bootstrap.min.css"></style>
-<style lang="scss">
-@use "../public/assets/scss/main.scss";
-</style>

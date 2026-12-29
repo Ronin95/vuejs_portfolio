@@ -1,5 +1,9 @@
 export default defineNuxtConfig({
   compatibilityDate: '2025-02-09',
+  css: [
+    'bootstrap/dist/css/bootstrap.min.css',
+    '~/public/assets/scss/main.scss',
+  ],
   app: {
     baseURL: '/portfolio/',
     head: {

@@ -250,6 +250,10 @@ onMounted(() => {
 }
 
 /* Add dark mode styles for the rest of the app if needed */
+main {
+  min-height: 100vh;
+}
+
 .dark {
   background-color: #111;
   color: #ffffff;
