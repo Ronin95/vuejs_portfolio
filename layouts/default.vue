@@ -43,7 +43,6 @@ const route = useRoute();
 const pathName = route.path;
 
 onMounted(() => {
-  getMode();
   // Check if the window object is defined
   if (typeof window !== "undefined") {
     // Import the script only on the client side
@@ -54,7 +53,7 @@ onMounted(() => {
 });
 </script>
 
+<style src="bootstrap/dist/css/bootstrap.min.css"></style>
 <style lang="scss">
 @use "../public/assets/scss/main.scss";
-@import "bootstrap/dist/css/bootstrap.min.css";
 </style>

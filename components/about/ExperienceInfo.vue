@@ -23,20 +23,27 @@ export default {
       experienceContent: [
         {
           id: 1,
-          year: "2024 - ",
+          year: "2025 - ",
+          position: "Development Engineer",
+          compnayName: "DAT Austria",
+          details: `React | Databricks | Python | Azure | PowerBI | Django | SQL`,
+        },
+        {
+          id: 2,
+          year: "2024 - 2025",
           position: "Software Application Developer",
           compnayName: "FFG Österreichische Forschungsgesellschaft mbH",
           details: `Angular | Svelte | Python | Gitlab | LLM`,
         },
         {
-          id: 2,
+          id: 3,
           year: "2024 - 2024",
           position: "Junior Frontend Developer (Angular)",
           compnayName: "PAXLY Gmbh",
           details: `Angular | Python | PostgreSQL | Java | TypeScript | RxJS | NgRx`,
         },
         {
-          id: 3,
+          id: 4,
           year: "2023 - 2024",
           position: "Frontend Developer Intern",
           compnayName: "Raiffeisen",

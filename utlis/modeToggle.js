@@ -3,29 +3,33 @@ export const handleDarkMode = (modeName) => {
   let moon = document.getElementById("moon");
 
   const htmlElm = document.body;
-  const isDarkMode = localStorage?.getItem("isLightMode");
+  const isLightMode = localStorage?.getItem("isLightMode");
 
   if (modeName == "dark") {
-    sun.style.display = "block";
-    moon.style.display = "none";
+    if (sun) sun.style.display = "block";
+    if (moon) moon.style.display = "none";
     htmlElm.classList.remove("light");
-    localStorage.setItem("isLightMode", false);
+    localStorage.setItem("isLightMode", "false");
+    localStorage.setItem("darkMode", "true");
   } else if (modeName == "light") {
-    sun.style.display = "none";
-    moon.style.display = "block";
+    if (sun) sun.style.display = "none";
+    if (moon) moon.style.display = "block";
     htmlElm.classList.add("light");
-    localStorage.setItem("isLightMode", true);
+    localStorage.setItem("isLightMode", "true");
+    localStorage.setItem("darkMode", "false");
   } else {
-    if (JSON.parse(isDarkMode)) {
-      sun.style.display = "block";
-      moon.style.display = "none";
+    if (isLightMode === "true") {
+      if (sun) sun.style.display = "block";
+      if (moon) moon.style.display = "none";
       htmlElm.classList.remove("light");
-      localStorage.setItem("isLightMode", false);
+      localStorage.setItem("isLightMode", "false");
+      localStorage.setItem("darkMode", "true");
     } else {
-      sun.style.display = "none";
-      moon.style.display = "block";
+      if (sun) sun.style.display = "none";
+      if (moon) moon.style.display = "block";
       htmlElm.classList.add("light");
-      localStorage.setItem("isLightMode", true);
+      localStorage.setItem("isLightMode", "true");
+      localStorage.setItem("darkMode", "false");
     }
   }
 };
@@ -34,14 +38,18 @@ export const getMode = () => {
   let sun = document.getElementById("sun");
   let moon = document.getElementById("moon");
 
-  const isDarkMode = localStorage?.getItem("isLightMode");
-  if (JSON.parse(isDarkMode)) {
-    sun.style.display = "none";
-    moon.style.display = "block";
+  const isLightMode = localStorage?.getItem("isLightMode");
+  const savedDarkMode = localStorage?.getItem("darkMode");
+  const shouldUseLight =
+    savedDarkMode !== null ? savedDarkMode === "false" : isLightMode === "true";
+
+  if (shouldUseLight) {
+    if (sun) sun.style.display = "none";
+    if (moon) moon.style.display = "block";
     htmlElm.classList.add("light");
   } else {
-    sun.style.display = "block";
-    moon.style.display = "none";
+    if (sun) sun.style.display = "block";
+    if (moon) moon.style.display = "none";
     htmlElm.classList.remove("light");
   }
 };

@@ -181,10 +181,10 @@ const darkMode = ref(false);
 // Function to load dark mode preference from localStorage
 const loadDarkModePreference = () => {
   const savedMode = localStorage.getItem('darkMode');
-  if (savedMode) {
+  if (savedMode !== null) {
     darkMode.value = savedMode === 'true';
-    handleDarkMode(darkMode.value ? 'dark' : 'light');
   }
+  handleDarkMode(darkMode.value ? 'dark' : 'light');
 };
 
 // Function to save dark mode preference to localStorage
@@ -251,8 +251,13 @@ onMounted(() => {
 
 /* Add dark mode styles for the rest of the app if needed */
 .dark {
-  background-color: #1a1a1a;
+  background-color: #111;
   color: #ffffff;
+}
+
+main:not(.dark) {
+  background-color: #ffffff;
+  color: #666;
 }
 
 /* Icon SVG Styles */

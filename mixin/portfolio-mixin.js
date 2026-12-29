@@ -4,6 +4,16 @@ export default {
       portfolios: [
         {
           id: 1,
+          img: "assets/images/portfolio/cleartax_portfolio_cover.png",
+          title: "ClearTax",
+          project: "Civic-Tech Fintech App",
+          client: "Portfolio Project",
+          language: "React | TypeScript | Node.js | PostgreSQL | REST API | S3 Storage | Docker",
+          preview: "YouTube Video",
+          previewLink: "https://www.youtube.com/watch?v=pMUoxqDAYOY",
+        },
+        {
+          id: 2,
           img: "assets/images/portfolio/BookrCoverImg_1.png",
           title: "Bookr",
           project: "RAG in React",
@@ -13,7 +23,7 @@ export default {
           previewLink: "https://www.loom.com/share/d0f86428a00a4cb794971be60ae4d1f5?sid=a3f62701-18b2-4a8e-ae76-7a7d36c36129",
         },
         {
-          id: 2,
+          id: 3,
           img: "assets/images/portfolio/ElPolloLoco.png",
           title: "El Pollo Loco",
           project: "Website",
@@ -23,7 +33,7 @@ export default {
           previewLink: "https://www.nikolabadjevic.com/El-Pollo-Loco/El-Pollo-Loco/index.html",
         },
         {
-          id: 3,
+          id: 4,
           img: "assets/images/portfolio/slack.png",
           title: "Slack Clone",
           project: "Website",
@@ -33,7 +43,7 @@ export default {
           previewLink: "https://github.com/Ronin95/slack-clone",
         },
         {
-          id: 4,
+          id: 5,
           img: "assets/images/portfolio/restaurant.png",
           title: "Family Restaurant",
           project: "Website",
@@ -43,7 +53,7 @@ export default {
           previewLink: "https://www.nikolabadjevic.com/topgrill/",
         },
         {
-          id: 5,
+          id: 6,
           img: "assets/images/portfolio/portfolio-cover.png",
           title: "First Portfolio",
           project: "Website",

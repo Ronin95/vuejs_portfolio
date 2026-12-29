@@ -1,5 +1,6 @@
 <template>
   <div
+    ref="skillAnchor"
     class="col-6 col-md-3 mb-3 mb-sm-5"
     :key="skills.id"
     v-for="skills in skillsContent"
@@ -17,30 +18,91 @@
   </div>
 </template>
 
-<script>
-export default {
-  data() {
+<script setup>
+import { ref, onMounted, onActivated, onBeforeUnmount } from "vue";
+
+const skillsConfig = [
+  { name: "HTML" },
+  { name: "TYPESCRIPT" },
+  { name: "CSS" },
+  { name: "SCRUM" },
+  { name: "PYTHON" },
+  { name: "GITHUB & GITLAB" },
+  { name: "ANGULAR" },
+  { name: "REACT" },
+  { name: "MATERIAL DESIGN" },
+  { name: "DJANGO" },
+  { name: "SQL / Postgresql", min: 60, max: 70 },
+  { name: "SVELTE" },
+  { name: "NODEJS" },
+  { name: "DOCKER & CI/CD" },
+  { name: "NX MONOREPO" },
+  { name: "PowerBI", min: 50, max: 70 },
+  { name: "Databricks", min: 60, max: 70 },
+  { name: "Azure", min: 50, max: 60 },
+];
+
+const DEFAULT_RANGE = { min: 90, max: 99 };
+
+const getRandomInt = (min, max) =>
+  Math.floor(Math.random() * (max - min + 1)) + min;
+
+const generateSkills = (defaultPercent = null) =>
+  skillsConfig.map(({ name, min = DEFAULT_RANGE.min, max = DEFAULT_RANGE.max }, index) => {
+    const percent =
+      defaultPercent !== null ? defaultPercent : getRandomInt(min, max);
+
     return {
-      skillsContent: [
-        { id: 1, skillClass: "p94", skillPercent: "94", skillName: "HTML" },
-        { id: 2, skillClass: "p92", skillPercent: "92", skillName: "TYPESCRIPT" },
-        { id: 3, skillClass: "p97", skillPercent: "97", skillName: "CSS" },
-        { id: 4, skillClass: "p43", skillPercent: "43", skillName: "SCRUM" },
-        { id: 5, skillClass: "p95", skillPercent: "95", skillName: "PYTHON" },
-        { id: 6, skillClass: "p68", skillPercent: "68", skillName: "GITHUB & GITLAB" },
-        { id: 7, skillClass: "p89", skillPercent: "89", skillName: "ANGULAR" },
-        { id: 8, skillClass: "p77", skillPercent: "77", skillName: "REACT" },
-        { id: 9, skillClass: "p96", skillPercent: "96", skillName: "MATERIAL DESIGN" },
-        { id: 10, skillClass: "p56", skillPercent: "56", skillName: "DJANGO" },
-        { id: 11, skillClass: "p42", skillPercent: "42", skillName: "SQL / Postgresql" },
-        { id: 12, skillClass: "p67", skillPercent: "67", skillName: "SVELTE" },
-        { id: 13, skillClass: "p87", skillPercent: "87", skillName: "NODEJS" },
-        { id: 14, skillClass: "p34", skillPercent: "34", skillName: "DOCKER & CI/CD" },
-        { id: 15, skillClass: "p51", skillPercent: "51", skillName: "NX MONOREPO" }
-      ],
+      id: index + 1,
+      skillClass: `p${percent}`,
+      skillPercent: String(percent),
+      skillName: name,
     };
-  },
+  });
+
+const skillsContent = ref(generateSkills(90));
+const skillAnchor = ref([]);
+
+const refreshSkills = () => {
+  skillsContent.value = generateSkills();
 };
+
+let tabBtn = null;
+let modalEl = null;
+
+onMounted(() => {
+  // Refresh on every browser reload or component mount
+  refreshSkills();
+
+  const el = Array.isArray(skillAnchor.value)
+    ? skillAnchor.value[0]
+    : skillAnchor.value;
+  if (!el) return;
+
+  // Refresh whenever the Bootstrap "About" tab is opened again
+  const tabPane = el.closest(".tab-pane");
+  if (tabPane?.id) {
+    tabBtn = document.querySelector(`[data-bs-target="#${tabPane.id}"]`);
+    tabBtn?.addEventListener("show.bs.tab", refreshSkills);
+    tabBtn?.addEventListener("click", refreshSkills);
+  }
+
+  // Refresh whenever the Hero "More About Me" Bootstrap modal is opened again
+  modalEl = el.closest(".modal");
+  if (modalEl) {
+    modalEl.addEventListener("show.bs.modal", refreshSkills);
+  }
+});
+
+onActivated(() => {
+  refreshSkills();
+});
+
+onBeforeUnmount(() => {
+  tabBtn?.removeEventListener("show.bs.tab", refreshSkills);
+  tabBtn?.removeEventListener("click", refreshSkills);
+  modalEl?.removeEventListener("show.bs.modal", refreshSkills);
+});
 </script>
 
 <style lang="scss" scoped></style>

@@ -174,5 +174,14 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-/* Optional: adjust any styles if necessary */
+#portfolioModal figcaption {
+  color: #fff;
+}
+</style>
+
+<style lang="scss">
+body.light #portfolioModal figcaption,
+main:not(.dark) #portfolioModal figcaption {
+  color: #111 !important;
+}
 </style>

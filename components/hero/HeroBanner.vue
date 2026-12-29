@@ -42,7 +42,7 @@
     aria-hidden="true"
   >
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
-      <div class="modal-content dark">
+      <div class="modal-content">
         <button class="close-modal" data-bs-dismiss="modal" aria-label="Close">
           <nuxt-img src="assets/images/cancel.svg" alt="close image" />
         </button>

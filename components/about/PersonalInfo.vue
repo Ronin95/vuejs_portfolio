@@ -25,7 +25,8 @@ export default {
         // { id: 7, meta: "phone", metaInfo: "+21621184010" },
         { id: 6, meta: "Email", metaInfo: "n.badjevic@gmail.com" },
         // { id: 9, meta: "Skype", metaInfo: "steve.milner" },
-        { id: 7, meta: "langages", metaInfo: "German, Serbian, English, Russian" },
+        { id: 7, meta: "Austria Working Permit", metaInfo: "Free access to the labour market"},
+        { id: 8, meta: "langages", metaInfo: "German, Serbian, English, Russian" },
       ],
     };
   },
